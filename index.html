@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>إرسال رسالة واتساب عبر API</title>
+</head>
+<body style="font-family: sans-serif; direction: rtl; text-align: center;">
+
+  <h2>🚀 إرسال رسالة واتساب</h2>
+
+  <input type="text" id="number" placeholder="رقم الهاتف مثل: 84933313xxx"><br><br>
+  <textarea id="message" placeholder="اكتب الرسالة هنا"></textarea><br><br>
+  <button onclick="sendMessage()">إرسال</button>
+
+  <p id="result"></p>
+
+  <script>
+    async function sendMessage() {
+      const number = document.getElementById('number').value;
+      const message = document.getElementById('message').value;
+
+      const data = {
+        number: number,
+        type: "text",
+        message: message,
+        instance_id: "609ACF283XXXX", // 🔹 ضع معرف المثيل هنا
+        access_token: "68a4bdbb38d51" // 🔹 ضع رمز الوصول الخاص بك
+      };
+
+      const response = await fetch("https://app.glociv.com/api/send", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+      document.getElementById('result').innerText = JSON.stringify(result, null, 2);
+    }
+  </script>
+
+</body>
+</html>
